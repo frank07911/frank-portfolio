@@ -244,26 +244,10 @@
       </div>
       <div class="photo-carousel" aria-label="個人照片輪播">
         <div class="carousel-track">
-          <div class="carousel-slide">
-            <img src="photos/photo-1.jpg" alt="個人照片 1" />
-            <div class="carousel-placeholder">photos/photo-1.jpg</div>
-          </div>
-          <div class="carousel-slide">
-            <img src="photos/photo-2.jpg" alt="個人照片 2" />
-            <div class="carousel-placeholder">photos/photo-2.jpg</div>
-          </div>
-          <div class="carousel-slide">
-            <img src="photos/photo-3.jpg" alt="個人照片 3" />
-            <div class="carousel-placeholder">photos/photo-3.jpg</div>
-          </div>
         </div>
         <button class="carousel-button prev" type="button" aria-label="上一張">‹</button>
         <button class="carousel-button next" type="button" aria-label="下一張">›</button>
-        <div class="carousel-dots" aria-label="選擇照片">
-          <button class="carousel-dot active" type="button" aria-label="第 1 張"></button>
-          <button class="carousel-dot" type="button" aria-label="第 2 張"></button>
-          <button class="carousel-dot" type="button" aria-label="第 3 張"></button>
-        </div>
+        <div class="carousel-dots" aria-label="選擇照片"></div>
       </div>
     </header>
 
@@ -320,28 +304,65 @@
     <span>© 2026 柯伯融</span>
   </footer>
   <script>
+    // 把照片放進 photos/，再把檔案路徑加入此清單。
+    // 刪除清單項目即可移除輪播中的照片，張數沒有上限。
+    const photos = [
+      "photos/photo-1.jpg",
+      "photos/photo-2.jpg",
+      "photos/photo-3.jpg"
+    ];
+
     const track = document.querySelector(".carousel-track");
-    const slides = Array.from(document.querySelectorAll(".carousel-slide"));
-    const dots = Array.from(document.querySelectorAll(".carousel-dot"));
+    const dotsContainer = document.querySelector(".carousel-dots");
     const prevButton = document.querySelector(".carousel-button.prev");
     const nextButton = document.querySelector(".carousel-button.next");
     const carousel = document.querySelector(".photo-carousel");
     let currentSlide = 0;
     let autoTimer;
 
-    slides.forEach((slide) => {
-      const image = slide.querySelector("img");
-      const placeholder = slide.querySelector(".carousel-placeholder");
-      image.addEventListener("load", () => {
-        placeholder.style.display = "none";
+    if (photos.length === 0) {
+      track.innerHTML = '<div class="carousel-slide"><div class="carousel-placeholder">請在照片清單中加入圖片</div></div>';
+    } else {
+      photos.forEach((src, index) => {
+        const slide = document.createElement("div");
+        slide.className = "carousel-slide";
+
+        const image = document.createElement("img");
+        image.src = src;
+        image.alt = `個人照片 ${index + 1}`;
+
+        const placeholder = document.createElement("div");
+        placeholder.className = "carousel-placeholder";
+        placeholder.textContent = src;
+
+        image.addEventListener("load", () => {
+          placeholder.style.display = "none";
+        });
+        image.addEventListener("error", () => {
+          image.style.display = "none";
+          placeholder.style.display = "block";
+        });
+
+        slide.append(image, placeholder);
+        track.appendChild(slide);
+
+        const dot = document.createElement("button");
+        dot.className = `carousel-dot${index === 0 ? " active" : ""}`;
+        dot.type = "button";
+        dot.setAttribute("aria-label", `第 ${index + 1} 張`);
+        dot.addEventListener("click", () => {
+          showSlide(index);
+          startAutoSlide();
+        });
+        dotsContainer.appendChild(dot);
       });
-      image.addEventListener("error", () => {
-        image.style.display = "none";
-        placeholder.style.display = "block";
-      });
-    });
+    }
+
+    const slides = Array.from(document.querySelectorAll(".carousel-slide"));
+    const dots = Array.from(document.querySelectorAll(".carousel-dot"));
 
     const showSlide = (index) => {
+      if (slides.length === 0) return;
       currentSlide = (index + slides.length) % slides.length;
       track.style.transform = `translateX(-${currentSlide * 100}%)`;
       dots.forEach((dot, dotIndex) => {
@@ -351,7 +372,9 @@
 
     const startAutoSlide = () => {
       window.clearInterval(autoTimer);
-      autoTimer = window.setInterval(() => showSlide(currentSlide + 1), 4000);
+      if (slides.length > 1) {
+        autoTimer = window.setInterval(() => showSlide(currentSlide + 1), 4000);
+      }
     };
 
     prevButton.addEventListener("click", () => {
@@ -362,13 +385,6 @@
     nextButton.addEventListener("click", () => {
       showSlide(currentSlide + 1);
       startAutoSlide();
-    });
-
-    dots.forEach((dot, index) => {
-      dot.addEventListener("click", () => {
-        showSlide(index);
-        startAutoSlide();
-      });
     });
 
     carousel.addEventListener("mouseenter", () => window.clearInterval(autoTimer));
