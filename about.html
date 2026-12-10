@@ -304,14 +304,6 @@
     <span>© 2026 柯伯融</span>
   </footer>
   <script>
-    // 把照片放進 photos/，再把檔案路徑加入此清單。
-    // 刪除清單項目即可移除輪播中的照片，張數沒有上限。
-    const photos = [
-      "photos/photo-1.jpg",
-      "photos/photo-2.jpg",
-      "photos/photo-3.jpg"
-    ];
-
     const track = document.querySelector(".carousel-track");
     const dotsContainer = document.querySelector(".carousel-dots");
     const prevButton = document.querySelector(".carousel-button.prev");
@@ -319,10 +311,50 @@
     const carousel = document.querySelector(".photo-carousel");
     let currentSlide = 0;
     let autoTimer;
+    let slides = [];
+    let dots = [];
 
-    if (photos.length === 0) {
-      track.innerHTML = '<div class="carousel-slide"><div class="carousel-placeholder">請在照片清單中加入圖片</div></div>';
-    } else {
+    const imageExists = (src) =>
+      new Promise((resolve) => {
+        const image = new Image();
+        image.onload = () => resolve(src);
+        image.onerror = () => resolve(null);
+        image.src = src;
+      });
+
+    const discoverPhotos = async () => {
+      const photos = [];
+      let missingCount = 0;
+
+      for (let index = 1; index <= 500; index += 1) {
+        const extensions = ["jpg", "jpeg", "png", "webp"];
+        const matches = await Promise.all(
+          extensions.map((extension) => imageExists(`photos/photo-${index}.${extension}`))
+        );
+        const match = matches.find(Boolean);
+
+        if (match) {
+          photos.push(match);
+          missingCount = 0;
+        } else {
+          missingCount += 1;
+          if (missingCount >= 3) break;
+        }
+      }
+      return photos;
+    };
+
+    const buildCarousel = (photos) => {
+      track.innerHTML = "";
+      dotsContainer.innerHTML = "";
+
+      if (photos.length === 0) {
+        track.innerHTML = '<div class="carousel-slide"><div class="carousel-placeholder">請在 photos/ 資料夾加入照片</div></div>';
+        slides = Array.from(document.querySelectorAll(".carousel-slide"));
+        dots = [];
+        return;
+      }
+
       photos.forEach((src, index) => {
         const slide = document.createElement("div");
         slide.className = "carousel-slide";
@@ -356,10 +388,12 @@
         });
         dotsContainer.appendChild(dot);
       });
-    }
 
-    const slides = Array.from(document.querySelectorAll(".carousel-slide"));
-    const dots = Array.from(document.querySelectorAll(".carousel-dot"));
+      slides = Array.from(document.querySelectorAll(".carousel-slide"));
+      dots = Array.from(document.querySelectorAll(".carousel-dot"));
+      showSlide(0);
+      startAutoSlide();
+    };
 
     const showSlide = (index) => {
       if (slides.length === 0) return;
@@ -389,8 +423,8 @@
 
     carousel.addEventListener("mouseenter", () => window.clearInterval(autoTimer));
     carousel.addEventListener("mouseleave", startAutoSlide);
-
-    startAutoSlide();
+    
+    discoverPhotos().then(buildCarousel);
   </script>
 </body>
 </html>
