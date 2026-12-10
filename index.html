@@ -184,6 +184,23 @@
     }
     footer a { color: var(--muted); text-decoration: none; }
     footer a:hover { color: var(--violet); }
+    .view-counter {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 30;
+      min-width: 112px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(10, 10, 10, .88);
+      backdrop-filter: blur(12px);
+      font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: .04em;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .24);
+    }
     @media (max-width: 680px) {
       nav { height: 64px; }
       .nav-inner { padding: 0 16px; }
@@ -196,6 +213,7 @@
       h1 { font-size: 52px; }
       .featured { grid-template-columns: 1fr; }
       footer { margin-inline: 16px; padding-inline: 0; }
+      .view-counter { right: 16px; bottom: 16px; }
     }
   </style>
 </head>
@@ -261,5 +279,15 @@
   <footer>
     <span>© 2026 柯伯融</span>
   </footer>
+  <div class="view-counter" id="view-counter" aria-live="polite">瀏覽 0 次</div>
+  <script>
+    const viewCounter = document.getElementById("view-counter");
+    const storageKey = "frank-portfolio-view-count";
+    const currentCount = Number.parseInt(localStorage.getItem(storageKey) || "0", 10);
+    const nextCount = Number.isFinite(currentCount) ? currentCount + 1 : 1;
+
+    localStorage.setItem(storageKey, String(nextCount));
+    viewCounter.textContent = `瀏覽 ${nextCount.toLocaleString()} 次`;
+  </script>
 </body>
 </html>
