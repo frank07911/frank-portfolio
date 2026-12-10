@@ -282,12 +282,19 @@
   <div class="view-counter" id="view-counter" aria-live="polite">瀏覽 0 次</div>
   <script>
     const viewCounter = document.getElementById("view-counter");
-    const storageKey = "frank-portfolio-view-count";
-    const currentCount = Number.parseInt(localStorage.getItem(storageKey) || "0", 10);
-    const nextCount = Number.isFinite(currentCount) ? currentCount + 1 : 1;
+    const totalKey = "frank-portfolio-view-count";
+    const sessionKey = "frank-portfolio-session-counted";
+    const savedCount = Number.parseInt(localStorage.getItem(totalKey) || "0", 10);
+    const totalCount = Number.isFinite(savedCount) ? savedCount : 0;
 
-    localStorage.setItem(storageKey, String(nextCount));
-    viewCounter.textContent = `瀏覽 ${nextCount.toLocaleString()} 次`;
+    if (!sessionStorage.getItem(sessionKey)) {
+      const nextCount = totalCount + 1;
+      localStorage.setItem(totalKey, String(nextCount));
+      sessionStorage.setItem(sessionKey, "true");
+      viewCounter.textContent = `瀏覽 ${nextCount.toLocaleString()} 次`;
+    } else {
+      viewCounter.textContent = `瀏覽 ${totalCount.toLocaleString()} 次`;
+    }
   </script>
 </body>
 </html>
