@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>柯伯融｜關於我</title>
+  <title>frank's about</title>
   <style>
     :root {
       --background: #0a0a0a;
@@ -185,6 +185,42 @@
       line-height: 1.35;
     }
     .timeline-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .achievements {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .achievement-group {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.018);
+      padding: 22px;
+    }
+    .achievement-group h3 {
+      margin: 0 0 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+    }
+    .achievement-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .achievement-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      padding: 10px 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .achievement-list li + li { border-top: 1px solid var(--line); }
+    .achievement-list strong {
+      color: var(--foreground);
+      text-align: right;
+      white-space: nowrap;
+    }
     .interests {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -218,7 +254,7 @@
       h1 { font-size: 48px; }
       .page-intro { grid-template-columns: 1fr; gap: 36px; }
       .photo-carousel { width: 100%; height: 250px; }
-      .timeline, .interests { grid-template-columns: 1fr; }
+      .timeline, .interests, .achievements { grid-template-columns: 1fr; }
       footer { margin-inline: 16px; padding-inline: 0; }
     }
   </style>
@@ -226,7 +262,7 @@
 <body>
   <nav>
     <div class="nav-inner">
-      <a class="logo" href="index.html">柯伯融</a>
+      <a class="logo" href="index.html">Frank</a>
       <div class="nav-links">
         <a href="index.html">首頁</a>
         <a href="blog.html">文章</a>
@@ -240,7 +276,7 @@
       <div>
         <a class="back-link" href="index.html">← 首頁</a>
         <h1>關於我</h1>
-        <p class="intro-copy">在學習與生活中持續探索，喜歡動手修理、參與運動，也記錄身邊的風景與生活片刻。</p>
+        <p class="intro-copy">在學習與生活中持續探索，喜歡研究一些酷東西，也記錄身邊的風景與生活片刻。</p>
       </div>
       <div class="photo-carousel" aria-label="個人照片輪播">
         <div class="carousel-track">
@@ -258,7 +294,7 @@
       </div>
       <div class="timeline">
         <article class="timeline-card">
-          <span class="meta">國民中學</span>
+          <span class="meta">國中階段</span>
           <h3>福興國中</h3>
           <p>參與龍舟比賽，在團隊合作與體能訓練中累積挑戰與競技經驗。</p>
         </article>
@@ -271,6 +307,37 @@
           <span class="meta">大學目前就讀</span>
           <h3>國立高雄科技大學電通系</h3>
           <p>持續進修電機與通訊相關專業，拓展工程技術、實作與跨領域應用能力。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h2>競賽成績</h2>
+        <span>Achievements</span>
+      </div>
+      <div class="achievements">
+        <article class="achievement-group">
+          <h3>校內</h3>
+          <ul class="achievement-list">
+            <li><span>113校內技藝競賽</span><strong>第二名</strong></li>
+            <li><span>113校內學習歷程多元表現</span><strong>第二名</strong></li>
+          </ul>
+        </article>
+        <article class="achievement-group">
+          <h3>縣市</h3>
+          <ul class="achievement-list">
+            <li><span>113彰化二區自主學習報告</span><strong>第三名</strong></li>
+          </ul>
+        </article>
+        <article class="achievement-group">
+          <h3>全國</h3>
+          <ul class="achievement-list">
+            <li><span>113上全國閱讀心得寫作比賽</span><strong>甲等</strong></li>
+            <li><span>113下全國閱讀心得寫作比賽</span><strong>甲等</strong></li>
+            <li><span>全國創造力競賽（團體）</span><strong>季軍</strong></li>
+            <li><span>全國工業類技藝競賽・電腦修護</span><strong>第十五名</strong></li>
+          </ul>
         </article>
       </div>
     </section>
