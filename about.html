@@ -397,7 +397,7 @@
       let missingCount = 0;
 
       for (let index = 1; index <= 500; index += 1) {
-        const extensions = ["jpg", "jpeg", "png", "webp"];
+        const extensions = ["jpg", "JPG", "jpeg", "JPEG", "png", "PNG", "webp", "WEBP"];
         const matches = await Promise.all(
           extensions.map((extension) => imageExists(`photos/photo-${index}.${extension}`))
         );
